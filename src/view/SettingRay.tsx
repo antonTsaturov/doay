@@ -17,8 +17,13 @@ import {
 } from "../util/ray.ts"
 import { DEFAULT_APP_CONFIG, DEFAULT_RAY_COMMON_CONFIG } from "../util/config.ts"
 import { useDebounce } from "../hook/useDebounce.ts"
+import { useTranslation } from 'react-i18next'
+
 
 export default () => {
+
+    const { t } = useTranslation()
+
     const [config, setConfig] = useState<AppConfig>(DEFAULT_APP_CONFIG)
     const [rayCommonConfig, setRayCommonConfig] = useState<RayCommonConfig>(DEFAULT_RAY_COMMON_CONFIG)
     const loadConfig = useDebounce(async () => {
@@ -50,7 +55,7 @@ export default () => {
         if (rayConfig?.stats_port !== value) {
             const ok = await checkPortAvailable(value)
             setRayStatsPortError(!ok)
-            !ok && setRayStatsPortErrorText('本机端口不可用')
+            !ok && setRayStatsPortErrorText(`${t('settings.local_port_unavailable')}`)
             if (ok) {
                 setRayStatsPortErrorText('')
                 if (value) await saveRayStatsPort(rayConfig, rayCommonConfig)
@@ -65,7 +70,7 @@ export default () => {
         setRayStatsPortErrorText('')
         const ok = validatePort(value)
         setRayStatsPortError(!ok)
-        !ok && setRayStatsPortErrorText('请输入有效的端口号 (1-65535)')
+        !ok && setRayStatsPortErrorText(t('settings.enter_valid_port_number'))
         if (ok) saveRayStatsPortDebounce(value, newConf)
     }
 
@@ -97,7 +102,7 @@ export default () => {
         if (c?.ray_socks_port !== value) {
             const ok = await checkPortAvailable(value)
             setRaySocksPortError(!ok)
-            !ok && setRaySocksPortErrorText('本机端口不可用')
+            !ok && setRaySocksPortErrorText(`${t('settings.local_port_unavailable')}`)
             if (ok) {
                 setRaySocksPortErrorText('')
                 setConfig(prevConfig => ({...prevConfig, ray_socks_port: value}))
@@ -112,7 +117,7 @@ export default () => {
         setRaySocksPortErrorText('')
         const ok = validatePort(value)
         setRaySocksPortError(!ok)
-        !ok && setRaySocksPortErrorText('请输入有效的端口号 (1-65535)')
+        !ok && setRaySocksPortErrorText(`${t('settings.enter_valid_port_number')}`)
         if (ok) saveRaySocksPortDebounce(value)
     }
 
@@ -121,7 +126,7 @@ export default () => {
         if (c?.ray_http_port !== value) {
             const ok = await checkPortAvailable(value)
             setRayHttpPortError(!ok)
-            !ok && setRayHttpPortErrorText('本机端口不可用')
+            !ok && setRayHttpPortErrorText(`${t('settings.local_port_unavailable')}`)
             if (ok) {
                 setRayHttpPortErrorText('')
                 setConfig(prevConfig => ({...prevConfig, ray_http_port: value}))
@@ -136,7 +141,7 @@ export default () => {
         setRayHttpPortErrorText('')
         const ok = validatePort(value)
         setRayHttpPortError(!ok)
-        !ok && setRayHttpPortErrorText('请输入有效的端口号 (1-65535)')
+        !ok && setRayHttpPortErrorText(`${t('settings.enter_valid_port_number')}`)
         if (ok) saveRayHttpPortDebounce(value)
     }
 
@@ -193,27 +198,27 @@ export default () => {
     return (
         <Card>
             <div className="flex-between p2">
-                <Typography variant="body1">Ray 日志级别</Typography>
+                <Typography variant="body1">{t('settings.ray_log_level')}</Typography>
                 <FormControl sx={{minWidth: 120}} size="small">
                     <Select value={rayCommonConfig.ray_log_level} onChange={handleRayLogLevel}>
-                        <MenuItem value="none">关闭日志</MenuItem>
-                        <MenuItem value="error">错误日志</MenuItem>
-                        <MenuItem value="warning">警告日志</MenuItem>
-                        <MenuItem value="info">普通日志</MenuItem>
-                        <MenuItem value="debug">调试日志</MenuItem>
+                        <MenuItem value="none">{t('settings.none')}</MenuItem>
+                        <MenuItem value="error">{t('settings.error')}</MenuItem>
+                        <MenuItem value="warning">{t('settings.warn')}</MenuItem>
+                        <MenuItem value="info">{t('settings.info')}</MenuItem>
+                        <MenuItem value="debug">{t('settings.debug')}</MenuItem>
                     </Select>
                 </FormControl>
             </div>
             <Divider/>
             <div className="flex-between p1">
-                <Typography variant="body1" sx={{pl: 1}}>流量统计</Typography>
+                <Typography variant="body1" sx={{pl: 1}}>{t('settings.traffic_stat')}</Typography>
                 <Switch checked={rayCommonConfig.stats_enable} onChange={e => handleRayStatsEnable(e.target.checked)}/>
             </div>
             {rayCommonConfig.stats_enable && (
                 <Stack direction="row" sx={{p: 2, pt: 0}}>
                     <TextField
                         fullWidth
-                        label="API 端口"
+                        label={t('settings.api_port')}
                         variant="standard"
                         value={rayCommonConfig.stats_port}
                         onChange={handleRayStatsPort}
@@ -225,18 +230,18 @@ export default () => {
             <Divider/>
             <Stack direction="row" spacing={2} sx={{p: 2}}>
                 <TextField
-                    label="本机地址"
+                    label={t('settings.local_adress')}
                     variant="standard"
                     value={config.ray_host}
-                    onChange={e => handleRayHost(e.target.value)}
+                    onChange={e => handleRayHost(e.target.value)} 
                     error={rayIpError}
-                    helperText={rayIpError ? "请输入有效的IP地址" : ""}
+                    helperText={`${rayIpError ? t('settings.enter_valid_ip') : ""}`}
                     sx={{flex: 'auto'}}
                 />
             </Stack>
             <Stack direction="row" spacing={2} sx={{p: 2, pt: 0}}>
                 <TextField
-                    label="SOCKS 端口"
+                    label={t('settings.socks_port')}
                     variant="standard"
                     value={config.ray_socks_port}
                     onChange={handleRaySocksPort}
@@ -245,7 +250,7 @@ export default () => {
                     sx={{flex: 1}}
                 />
                 <TextField
-                    label="HTTP 端口"
+                    label={t('settings.http_port')}
                     variant="standard"
                     value={config.ray_http_port}
                     onChange={handleRayHttpPort}
@@ -256,29 +261,29 @@ export default () => {
             </Stack>
             <Divider/>
             <div className="flex-between p1">
-                <Typography variant="body1" sx={{pl: 1}}>SOCKS 服务</Typography>
+                <Typography variant="body1" sx={{pl: 1}}>{t('settings.socks_service')}</Typography>
                 <Switch disabled checked={rayCommonConfig.socks_enable} onChange={e => handleRaySocksEnabled(e.target.checked)}/>
             </div>
             <Divider/>
             <div className="flex-between p1">
-                <Typography variant="body1" sx={{pl: 1}}>HTTP 服务</Typography>
+                <Typography variant="body1" sx={{pl: 1}}>{t('settings.http_service')}</Typography>
                 <Switch checked={rayCommonConfig.http_enable} onChange={e => handleRayHttpEnabled(e.target.checked)}/>
             </div>
             {rayCommonConfig.socks_enable && (<>
                 <Divider/>
                 <div className="flex-between p1">
-                    <Typography variant="body1" sx={{pl: 1}}>UDP 协议</Typography>
+                    <Typography variant="body1" sx={{pl: 1}}>{t('settings.udp_protocol')}</Typography>
                     <Switch checked={rayCommonConfig.socks_udp} onChange={e => handleRaySocksUdp(e.target.checked)}/>
                 </div>
                 <Divider/>
                 <div className="flex-between p1">
-                    <Typography variant="body1" sx={{pl: 1}}>Sniffing 探测</Typography>
+                    <Typography variant="body1" sx={{pl: 1}}>{t('settings.sniffing')}</Typography>
                     <Switch checked={rayCommonConfig.socks_sniffing} onChange={e => handleRaySocksSniffing(e.target.checked)}/>
                 </div>
                 {rayCommonConfig.socks_sniffing && (<>
                     <Divider/>
                     <Stack spacing={2} sx={{p: 2}}>
-                        <Typography variant="body1">探测类型</Typography>
+                        <Typography variant="body1">{t('settings.detection_type')}</Typography>
                         <Stack direction="row" spacing={1} sx={{justifyContent: "flex-start", alignItems: "center"}}>
                             <FormControlLabel
                                 control={<Checkbox
@@ -318,8 +323,8 @@ export default () => {
             <Divider/>
             <div className="flex-between p1">
                 <div className="flex-center-gap1">
-                    <Typography variant="body1" sx={{pl: 1}}>Mux 协议</Typography>
-                    <Tooltip arrow title="开启后，网页浏览加速，但视频和下载速度可能变慢" placement="right">
+                    <Typography variant="body1" sx={{pl: 1}}>{t('settings.mux_protocol')}</Typography>
+                    <Tooltip arrow title={t('settings.mux_protocol_tooltip')} placement="right">
                         <HelpIcon fontSize="small" sx={{color: 'text.secondary'}}/>
                     </Tooltip>
                 </div>
@@ -328,7 +333,7 @@ export default () => {
             {rayCommonConfig.outbounds_mux && (<>
                 <Divider/>
                 <Stack sx={{p: 2}}>
-                    <Typography variant="body2">并发数</Typography>
+                    <Typography variant="body2">{t('settings.concurrency')}</Typography>
                     <Box sx={{p: '15px 10px 0'}}>
                         <Slider value={rayCommonConfig.outbounds_concurrency}
                                 onChange={(_, value) => handleRayOutboundsConcurrency(value)}

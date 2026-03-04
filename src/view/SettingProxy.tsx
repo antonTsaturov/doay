@@ -8,7 +8,12 @@ import { reloadProxyPAC } from "../util/proxy.ts"
 import { useDebounce } from "../hook/useDebounce.ts"
 import { IS_WINDOWS } from "../util/util.ts"
 
+import { useTranslation } from 'react-i18next'
+
+
 export default () => {
+    const { t } = useTranslation()
+
     const [config, setConfig] = useState<AppConfig>(DEFAULT_APP_CONFIG)
     const loadConfig = useDebounce(async () => {
         const newConfig = await readAppConfig()
@@ -78,8 +83,8 @@ export default () => {
         <Card>
             <Typography variant="h6" sx={{p: 2, pl: 3, pb: 1.5}}>
                 <div className="flex-center-gap1">
-                    系统代理
-                    <Tooltip arrow placement="right" title="开启后，将自动修改操作系统代理设置">
+                    {t('settings.system_agent')}
+                    <Tooltip arrow placement="right" title={t('settings.system_agent_tooltip')}>
                         <HelpIcon fontSize="small" sx={{color: 'text.secondary'}}/>
                     </Tooltip>
                 </div>
@@ -88,7 +93,7 @@ export default () => {
             <ListItem disablePadding>
                 <ListItemButton sx={{cursor: 'default'}}>
                     <div className="flex-between w100">
-                        <Typography variant="body1" sx={{pl: 1}}>PAC 自动配置代理</Typography>
+                        <Typography variant="body1" sx={{pl: 1}}>{t('settings.pac_auto_proxy')}</Typography>
                         <Switch checked={config.auto_setup_pac} onChange={e => handleAutoSetupPac(e.target.checked)}/>
                     </div>
                 </ListItemButton>
@@ -96,7 +101,7 @@ export default () => {
             <ListItem disablePadding>
                 <ListItemButton sx={{cursor: 'default'}}>
                     <div className="flex-between w100">
-                        <Typography variant="body1" sx={{pl: 1}}>SOCKS 代理</Typography>
+                        <Typography variant="body1" sx={{pl: 1}}>{t('settings.socks_agent')}</Typography>
                         <Switch checked={config.auto_setup_socks} onChange={e => handleAutoSetupSocks(e.target.checked)}/>
                     </div>
                 </ListItemButton>
@@ -104,7 +109,7 @@ export default () => {
             <ListItem disablePadding>
                 <ListItemButton sx={{cursor: 'default'}}>
                     <div className="flex-between w100">
-                        <Typography variant="body1" sx={{pl: 1}}>HTTP 代理</Typography>
+                        <Typography variant="body1" sx={{pl: 1}}>{t('settings.http_agent')}</Typography>
                         <Switch checked={config.auto_setup_http} onChange={e => handleAutoSetupHttp(e.target.checked)}/>
                     </div>
                 </ListItemButton>
@@ -113,7 +118,7 @@ export default () => {
                 <ListItem disablePadding>
                     <ListItemButton sx={{cursor: 'default'}}>
                         <div className="flex-between w100">
-                            <Typography variant="body1" sx={{pl: 1}}>HTTPS 代理</Typography>
+                            <Typography variant="body1" sx={{pl: 1}}>{t('settings.https_agent')}</Typography>
                             <Switch checked={config.auto_setup_https} onChange={e => handleAutoSetupHttps(e.target.checked)}/>
                         </div>
                     </ListItemButton>

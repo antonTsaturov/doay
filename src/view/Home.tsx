@@ -6,7 +6,11 @@ import InsightsIcon from '@mui/icons-material/Insights'
 import HomeBase from "./HomeBase.tsx"
 import HomeRay from "./HomeRay.tsx"
 
+import { useTranslation } from 'react-i18next';
+
 const Home: React.FC<NavProps> = ({setNavState}) => {
+    const { t } = useTranslation()
+
     useEffect(() => setNavState(0), [setNavState])
 
     const [homeType, setHomeType] = useState('base')

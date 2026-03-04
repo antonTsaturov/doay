@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.tsx'
+import './i18n'
 
 const isDev = import.meta.env.MODE === 'development'
 if (!isDev) document.addEventListener('contextmenu', e => e.preventDefault())

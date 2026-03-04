@@ -1,5 +1,6 @@
 export const DEFAULT_APP_CONFIG: AppConfig = {
     app_log_level: "info",
+    app_lang: "en",
 
     web_server_enable: true,
     web_server_host: "127.0.0.1",

@@ -6,7 +6,12 @@ import SettingProxy from "./SettingProxy.tsx"
 import SettingRay from "./SettingRay.tsx"
 import SettingWeb from "./SettingWeb.tsx"
 
+import { useTranslation } from 'react-i18next';
+
+
 const Setting: FC<NavProps> = ({setNavState}) => {
+    const { t } = useTranslation()
+
     useEffect(() => setNavState(6), [setNavState])
 
     const [activeTab, setActiveTab] = useState(0)
@@ -15,10 +20,10 @@ const Setting: FC<NavProps> = ({setNavState}) => {
         <Paper elevation={3} sx={{borderRadius: 2, height: 'calc(100vh - 20px)', overflow: 'visible'}}>
             <Paper elevation={1} sx={{display: 'flex', justifyContent: 'center', borderRadius: '8px 8px 0 0'}}>
                 <Tabs value={activeTab} onChange={(_, newValue) => setActiveTab(newValue)} aria-label="设置导航">
-                    <Tab label="基本设置"/>
-                    <Tab label="代理设置"/>
-                    <Tab label="Ray 设置"/>
-                    <Tab label="Web 设置"/>
+                    <Tab label={t('settings.general')}/>
+                    <Tab label={t('settings.proxy')}/>
+                    <Tab label={t('settings.ray_settings')}/>
+                    <Tab label={t('settings.web_settings')}/>
                 </Tabs>
             </Paper>
 

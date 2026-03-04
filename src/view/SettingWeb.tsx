@@ -9,8 +9,11 @@ import { validateIp, validatePort } from '../util/util.ts'
 import { checkPortAvailable, readAppConfig, saveAppConfig, openWebServerDir } from '../util/invoke.ts'
 import { DEFAULT_APP_CONFIG } from "../util/config.ts"
 import { useDebounce } from "../hook/useDebounce.ts"
+import { useTranslation } from 'react-i18next'
+
 
 export default () => {
+    const { t } = useTranslation()
     const [config, setConfig] = useState<AppConfig>(DEFAULT_APP_CONFIG)
     const loadConfig = useDebounce(async () => {
         const newConfig = await readAppConfig()
@@ -68,21 +71,21 @@ export default () => {
     return (
         <Card>
             <div className="flex-between p2">
-                <Typography variant="body1" sx={{pl: 1}}>Web 服务</Typography>
+                <Typography variant="body1" sx={{pl: 1}}>{t('settings.web_services')}</Typography>
                 <Switch checked={config.web_server_enable} onChange={e => handleWebServerEnable(e.target.checked)}/>
             </div>
             <Divider/>
             <Stack direction="row" spacing={2} sx={{p: 2}}>
                 <TextField
-                    label="本机地址"
+                    label={t('settings.local_adress')}
                     value={config.web_server_host}
                     onChange={handleWebIp}
                     error={webIpError}
-                    helperText={webIpError ? "请输入有效的IP地址" : ""}
+                    helperText={`${webIpError ? t('settings.enter_valid_ip') : ""}`}
                     sx={{flex: 'auto'}}
                 />
                 <TextField
-                    label="Web 端口"
+                    label={t('settings.web_port')}
                     value={config.web_server_port}
                     onChange={handleWebPort}
                     error={webPortError}
@@ -91,9 +94,21 @@ export default () => {
                 />
             </Stack>
             <Stack direction="row" spacing={2} sx={{p: 2, pt: 0}}>
-                <Button startIcon={<FolderOpenIcon/>} variant="contained" onClick={openWebServerDir}>打开目录</Button>
-                <Button startIcon={<OpenInNewIcon/>} variant="contained" target="_blank"
-                        href={`http://${config.web_server_host}:${config.web_server_port}/doay/`}>打开网站</Button>
+                <Button
+                    startIcon={<FolderOpenIcon/>}
+                    variant="contained"
+                    onClick={openWebServerDir}
+                >
+                    {t('settings.open_web_server_dir')}
+                </Button>
+                <Button
+                    startIcon={<OpenInNewIcon/>}
+                    variant="contained"
+                    target="_blank"
+                    href={`http://${config.web_server_host}:${config.web_server_port}/doay/`}
+                >
+                    {t('settings.open_web_site')}
+                </Button>
             </Stack>
         </Card>
     )

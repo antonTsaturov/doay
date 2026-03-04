@@ -9,6 +9,7 @@ interface Window {
 
 interface AppConfig {
     app_log_level: LogLevel;
+    app_lang: string;
 
     web_server_enable: boolean;
     web_server_host: string;
